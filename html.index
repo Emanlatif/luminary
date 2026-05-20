@@ -1,0 +1,1024 @@
+bash
+
+cat > /mnt/user-data/outputs/luminary-final.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Luminary Studio — Web Design Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;color:#1a1a1a;background:#fff;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,0.06);padding:0 5%;}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#1a1a1a;letter-spacing:-0.02em;cursor:pointer;}
+.logo span{color:#c9a84c;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{text-decoration:none;font-size:0.85rem;color:#666;font-weight:500;letter-spacing:0.04em;transition:color 0.2s;cursor:pointer;}
+.nav-links a:hover{color:#c9a84c;}
+.nav-cta{background:#c9a84c;color:#fff;padding:10px 22px;border-radius:4px;font-size:0.82rem;font-weight:600;cursor:pointer;border:none;letter-spacing:0.04em;transition:all 0.2s;}
+.nav-cta:hover{background:#b8963c;transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{width:22px;height:2px;background:#1a1a1a;border-radius:2px;transition:all 0.3s;}
+
+.hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(135deg,#fdf9f0 0%,#fff 60%,#f9f3e6 100%);padding:100px 5% 60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.08),transparent 70%);}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);border-radius:100px;padding:6px 18px;font-size:0.75rem;color:#8a6d1a;letter-spacing:0.08em;margin-bottom:1.5rem;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.1;color:#1a1a1a;margin-bottom:1.5rem;letter-spacing:-0.02em;}
+.hero h1 em{color:#c9a84c;font-style:normal;}
+.hero p{font-size:1.05rem;color:#666;line-height:1.8;margin-bottom:2.5rem;}
+.btn-group{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:#c9a84c;color:#fff;padding:14px 30px;border-radius:4px;font-size:0.9rem;font-weight:600;cursor:pointer;border:none;letter-spacing:0.03em;transition:all 0.2s;text-decoration:none;display:inline-block;}
+.btn-primary:hover{background:#b8963c;transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,0.3);}
+.btn-outline{background:transparent;color:#1a1a1a;padding:14px 30px;border-radius:4px;font-size:0.9rem;font-weight:500;cursor:pointer;border:2px solid rgba(0,0,0,0.15);letter-spacing:0.03em;transition:all 0.2s;text-decoration:none;display:inline-block;}
+.btn-outline:hover{border-color:#c9a84c;color:#c9a84c;}
+.hero-visual{background:#1a1a1a;border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.2);}
+.browser-bar{background:#2a2a2a;padding:12px 16px;display:flex;align-items:center;gap:8px;}
+.browser-dot{width:10px;height:10px;border-radius:50%;}
+.browser-url{background:#3a3a3a;flex:1;border-radius:4px;padding:5px 12px;font-size:0.72rem;color:#888;font-family:monospace;}
+.mockup-content{background:#fff;padding:2rem;}
+.mock-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.mock-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;}
+.mock-nav{display:flex;gap:1rem;}
+.mock-nav span{font-size:0.72rem;color:#888;}
+.mock-hero-img{background:linear-gradient(135deg,#c9a84c22,#f0e4c0);border-radius:8px;height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:2rem;}
+.mock-text{height:8px;background:#eee;border-radius:4px;margin-bottom:6px;}
+.mock-text.short{width:60%;}
+.mock-text.gold{background:#c9a84c44;width:40%;}
+.mock-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:1rem;}
+.mock-card{background:#f8f8f8;border-radius:6px;padding:10px;}
+.mock-card-icon{width:28px;height:28px;background:#c9a84c22;border-radius:6px;margin-bottom:6px;}
+.mock-card-line{height:6px;background:#eee;border-radius:3px;margin-bottom:4px;}
+
+.stats{background:#1a1a1a;padding:60px 5%;}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:#c9a84c;}
+.stat-label{font-size:0.8rem;color:#888;letter-spacing:0.08em;text-transform:uppercase;margin-top:4px;}
+
+.services{padding:100px 5%;background:#fff;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-tag{font-size:0.72rem;color:#c9a84c;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;color:#1a1a1a;margin-bottom:1rem;letter-spacing:-0.02em;}
+.section-sub{font-size:1rem;color:#888;line-height:1.8;max-width:520px;margin-bottom:3.5rem;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+.service-card{padding:2rem;border:1px solid rgba(0,0,0,0.07);border-radius:12px;transition:all 0.3s;cursor:pointer;}
+.service-card:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.06);}
+.service-card.highlight{border-color:#c9a84c;box-shadow:0 0 0 2px rgba(201,168,76,0.2);}
+.service-icon{width:52px;height:52px;background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.05));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem;}
+.service-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:#1a1a1a;margin-bottom:0.75rem;}
+.service-desc{font-size:0.88rem;color:#888;line-height:1.7;}
+
+.portfolio{padding:100px 5%;background:#f8f6f0;}
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.port-item{border-radius:12px;overflow:hidden;cursor:pointer;position:relative;}
+.port-img{height:220px;display:flex;align-items:center;justify-content:center;font-size:3rem;transition:transform 0.4s;}
+.port-item:hover .port-img{transform:scale(1.05);}
+.port-overlay{position:absolute;inset:0;background:rgba(26,26,26,0.75);opacity:0;transition:opacity 0.3s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+.port-item:hover .port-overlay{opacity:1;}
+.port-tag{font-size:0.72rem;color:#c9a84c;letter-spacing:0.1em;background:rgba(201,168,76,0.15);padding:4px 12px;border-radius:4px;}
+.port-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;font-weight:700;}
+.port-view{font-size:0.78rem;color:#fff;opacity:0.7;margin-top:4px;border:1px solid rgba(255,255,255,0.3);padding:5px 14px;border-radius:4px;}
+
+.about{padding:100px 5%;background:#fff;}
+.about-inner{max-width:1200px;margin:0 auto;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-bottom:5rem;}
+.about-visual{position:relative;}
+.about-img{background:linear-gradient(135deg,#1a1a1a,#2a2a2a);border-radius:16px;height:380px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden;}
+.about-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(0deg,rgba(201,168,76,0.12),transparent);}
+.about-badge-float{position:absolute;bottom:-20px;right:-20px;background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 12px 40px rgba(0,0,0,0.12);border:1px solid rgba(0,0,0,0.06);}
+.about-badge-float .num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:#c9a84c;line-height:1;}
+.about-badge-float .label{font-size:0.72rem;color:#888;text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;}
+.about-content h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;color:#1a1a1a;margin-bottom:1rem;letter-spacing:-0.02em;line-height:1.2;}
+.about-content p{font-size:0.95rem;color:#666;line-height:1.8;margin-bottom:1.2rem;}
+.about-values{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;}
+.about-value{display:flex;align-items:flex-start;gap:12px;}
+.value-dot{width:32px;height:32px;background:rgba(201,168,76,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;margin-top:2px;}
+.value-text strong{display:block;font-size:0.88rem;font-weight:600;color:#1a1a1a;margin-bottom:2px;}
+.value-text span{font-size:0.82rem;color:#888;}
+.team-section{margin-top:2rem;}
+.team-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#1a1a1a;margin-bottom:2rem;text-align:center;}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
+.team-card{text-align:center;}
+.team-avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;}
+.team-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#1a1a1a;margin-bottom:4px;}
+.team-role{font-size:0.78rem;color:#888;letter-spacing:0.04em;}
+
+.testimonials-section{padding:100px 5%;background:#f8f6f0;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1200px;margin:0 auto;}
+.testi-card{background:#fff;border-radius:16px;padding:2rem;border:1px solid rgba(0,0,0,0.06);}
+.testi-stars{color:#c9a84c;font-size:0.85rem;margin-bottom:1rem;}
+.testi-text{font-family:'Playfair Display',serif;font-size:1rem;color:#1a1a1a;line-height:1.7;margin-bottom:1.5rem;font-style:italic;}
+.testi-person{display:flex;align-items:center;gap:12px;}
+.testi-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.85rem;flex-shrink:0;}
+.testi-info strong{display:block;font-size:0.88rem;font-weight:600;color:#1a1a1a;}
+.testi-info span{font-size:0.75rem;color:#888;}
+
+.process-section{padding:100px 5%;background:#1a1a1a;}
+.process-inner{max-width:1200px;margin:0 auto;}
+.process-inner .section-tag{color:#c9a84c;}
+.process-inner .section-title{color:#fff;}
+.process-inner .section-sub{color:#888;}
+.process-steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem;}
+.proc-step{text-align:center;}
+.proc-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:#c9a84c;opacity:0.4;line-height:1;margin-bottom:1rem;}
+.proc-icon{font-size:2rem;margin-bottom:1rem;}
+.proc-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.5rem;}
+.proc-desc{font-size:0.85rem;color:#888;line-height:1.6;}
+
+.cta-section{padding:100px 5%;background:#fff;text-align:center;}
+.cta-box{max-width:700px;margin:0 auto;background:linear-gradient(135deg,#1a1a1a,#2a2a2a);border-radius:20px;padding:4rem 3rem;}
+.cta-box h2{font-family:'Playfair Display',serif;font-size:2.2rem;color:#fff;margin-bottom:1rem;font-weight:700;}
+.cta-box p{color:#999;font-size:0.98rem;line-height:1.7;margin-bottom:2.5rem;}
+
+footer{background:#111;padding:60px 5% 30px;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:1rem;}
+.footer-logo span{color:#c9a84c;}
+.footer-desc{font-size:0.85rem;color:#666;line-height:1.7;}
+.footer-col h4{font-size:0.78rem;color:#fff;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;font-weight:600;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:0.6rem;}
+.footer-col a,.footer-col button{text-decoration:none;font-size:0.83rem;color:#666;transition:color 0.2s;cursor:pointer;background:none;border:none;font-family:inherit;padding:0;display:block;text-align:left;}
+.footer-col a:hover,.footer-col button:hover{color:#c9a84c;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;}
+.footer-bottom p{font-size:0.78rem;color:#444;}
+.social-links{display:flex;gap:1rem;margin-top:1rem;}
+.social-link{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:0.85rem;cursor:pointer;transition:background 0.2s;}
+.social-link:hover{background:rgba(201,168,76,0.2);}
+
+.demo-badge{position:fixed;bottom:20px;right:20px;background:#c9a84c;color:#1a1a1a;padding:8px 16px;border-radius:6px;font-size:0.72rem;font-weight:700;letter-spacing:0.06em;z-index:999;font-family:monospace;}
+
+/* MODAL SYSTEM */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:#fff;border-radius:16px;width:100%;max-height:90vh;overflow-y:auto;position:relative;transform:translateY(20px);transition:transform 0.3s;scrollbar-width:thin;}
+.modal-overlay.open .modal-box{transform:translateY(0);}
+.modal-box.sm{max-width:560px;}
+.modal-box.md{max-width:720px;}
+.modal-box.lg{max-width:900px;}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,0.06);border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:background 0.2s;z-index:10;}
+.modal-close:hover{background:rgba(0,0,0,0.12);}
+.modal-header{padding:2.5rem 2.5rem 1.5rem;}
+.modal-body{padding:0 2.5rem 2.5rem;}
+.modal-tag{font-size:0.7rem;color:#c9a84c;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px;}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:#1a1a1a;line-height:1.2;margin-bottom:0.75rem;}
+.modal-sub{font-size:0.93rem;color:#888;line-height:1.7;}
+
+/* QUOTE FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem;}
+.form-group.full{grid-column:1/-1;}
+.form-group label{font-size:0.78rem;font-weight:600;color:#1a1a1a;letter-spacing:0.04em;}
+.form-group input,.form-group select,.form-group textarea{padding:11px 14px;border:1.5px solid rgba(0,0,0,0.1);border-radius:8px;font-size:0.88rem;font-family:'Inter',sans-serif;color:#1a1a1a;transition:border-color 0.2s;outline:none;background:#fff;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#c9a84c;}
+.form-group textarea{resize:vertical;min-height:100px;}
+.budget-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.budget-option{position:relative;}
+.budget-option input[type=radio]{position:absolute;opacity:0;}
+.budget-option label{display:block;padding:10px 8px;border:1.5px solid rgba(0,0,0,0.1);border-radius:8px;font-size:0.78rem;text-align:center;cursor:pointer;transition:all 0.2s;color:#666;}
+.budget-option input:checked+label{border-color:#c9a84c;background:rgba(201,168,76,0.08);color:#8a6d1a;font-weight:600;}
+.form-submit{width:100%;background:#c9a84c;color:#fff;padding:14px;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;border:none;letter-spacing:0.03em;transition:all 0.2s;margin-top:0.5rem;}
+.form-submit:hover{background:#b8963c;transform:translateY(-1px);}
+.form-success{text-align:center;padding:2rem 0;display:none;}
+.form-success .success-icon{font-size:3rem;margin-bottom:1rem;}
+.form-success h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:#1a1a1a;margin-bottom:0.5rem;}
+.form-success p{font-size:0.9rem;color:#888;}
+
+/* PORTFOLIO MODAL */
+.port-modal-hero{height:200px;display:flex;align-items:center;justify-content:center;font-size:5rem;border-radius:12px;margin-bottom:1.5rem;}
+.port-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0;}
+.port-metric{background:#f8f6f0;border-radius:10px;padding:1rem;text-align:center;}
+.port-metric .m-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#c9a84c;}
+.port-metric .m-label{font-size:0.72rem;color:#888;text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;}
+.port-section{margin-bottom:1.5rem;}
+.port-section h4{font-size:0.78rem;font-weight:700;color:#1a1a1a;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.6rem;}
+.port-section p{font-size:0.9rem;color:#666;line-height:1.7;}
+.tech-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.5rem;}
+.tech-tag{background:#f0f0f0;color:#555;font-size:0.72rem;padding:4px 12px;border-radius:4px;letter-spacing:0.04em;}
+.port-cta-row{display:flex;gap:1rem;margin-top:1.5rem;}
+.btn-dark{background:#1a1a1a;color:#fff;padding:12px 24px;border-radius:6px;font-size:0.85rem;font-weight:600;cursor:pointer;border:none;letter-spacing:0.03em;transition:background 0.2s;}
+.btn-dark:hover{background:#333;}
+
+/* CAREERS MODAL */
+.job-card{border:1px solid rgba(0,0,0,0.07);border-radius:12px;padding:1.5rem;margin-bottom:1rem;transition:all 0.2s;}
+.job-card:hover{border-color:rgba(201,168,76,0.4);box-shadow:0 8px 24px rgba(0,0,0,0.05);}
+.job-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;}
+.job-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#1a1a1a;}
+.job-badge{font-size:0.7rem;background:rgba(201,168,76,0.1);color:#8a6d1a;padding:4px 10px;border-radius:4px;font-weight:600;}
+.job-meta{display:flex;gap:1rem;margin-bottom:0.75rem;flex-wrap:wrap;}
+.job-meta span{font-size:0.78rem;color:#888;}
+.job-desc{font-size:0.86rem;color:#666;line-height:1.6;margin-bottom:1rem;}
+.job-apply{background:transparent;border:1.5px solid #c9a84c;color:#c9a84c;padding:8px 20px;border-radius:6px;font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.2s;letter-spacing:0.03em;}
+.job-apply:hover{background:#c9a84c;color:#fff;}
+
+/* BLOG MODAL */
+.blog-card{display:grid;grid-template-columns:80px 1fr;gap:1.25rem;padding:1.25rem 0;border-bottom:1px solid rgba(0,0,0,0.06);}
+.blog-card:last-child{border-bottom:none;}
+.blog-thumb{background:linear-gradient(135deg,#c9a84c22,#f0e4c0);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;}
+.blog-cat{font-size:0.68rem;color:#c9a84c;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;}
+.blog-title-link{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#1a1a1a;margin-bottom:4px;line-height:1.3;cursor:pointer;}
+.blog-title-link:hover{color:#c9a84c;}
+.blog-meta{font-size:0.75rem;color:#aaa;}
+.blog-excerpt{font-size:0.83rem;color:#888;line-height:1.6;margin-top:6px;}
+
+/* SERVICE DETAIL MODAL */
+.service-detail-hero{background:linear-gradient(135deg,rgba(201,168,76,0.12),rgba(201,168,76,0.03));border-radius:12px;padding:2rem;text-align:center;margin-bottom:1.5rem;}
+.service-detail-icon{font-size:3.5rem;margin-bottom:0.75rem;}
+.proc-steps-modal{display:flex;flex-direction:column;gap:1rem;margin-top:1rem;}
+.proc-step-modal{display:flex;gap:1rem;align-items:flex-start;}
+.step-num{width:32px;height:32px;border-radius:50%;background:#c9a84c;color:#fff;font-size:0.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.step-text strong{display:block;font-size:0.88rem;font-weight:600;color:#1a1a1a;margin-bottom:2px;}
+.step-text span{font-size:0.83rem;color:#888;line-height:1.5;}
+.pricing-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem;}
+.price-box{border:1.5px solid rgba(0,0,0,0.08);border-radius:10px;padding:1.25rem;text-align:center;}
+.price-box.featured{border-color:#c9a84c;background:rgba(201,168,76,0.04);}
+.price-box .p-name{font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#888;margin-bottom:0.5rem;}
+.price-box .p-price{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#1a1a1a;margin-bottom:0.25rem;}
+.price-box .p-note{font-size:0.72rem;color:#aaa;}
+
+/* CONTACT MODAL */
+.contact-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+.contact-info-box{background:#f8f6f0;border-radius:12px;padding:1.25rem;display:flex;align-items:flex-start;gap:12px;}
+.contact-info-icon{font-size:1.4rem;flex-shrink:0;}
+.contact-info-label{font-size:0.72rem;color:#888;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;}
+.contact-info-value{font-size:0.88rem;color:#1a1a1a;font-weight:500;}
+.contact-info-value a{color:#1a1a1a;text-decoration:none;}
+.contact-info-value a:hover{color:#c9a84c;}
+.map-placeholder{background:linear-gradient(135deg,#e8f4f0,#d0e8e0);border-radius:12px;height:160px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;font-size:1rem;color:#666;gap:8px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;right:20px;background:#1a1a1a;color:#fff;padding:12px 20px;border-radius:8px;font-size:0.82rem;font-weight:500;z-index:600;transform:translateY(20px);opacity:0;transition:all 0.3s;pointer-events:none;max-width:300px;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* BLOG ARTICLE MODAL */
+.article-hero{background:linear-gradient(135deg,#c9a84c22,#f0e4c0);border-radius:12px;height:160px;display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:1.5rem;}
+.article-meta-row{display:flex;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.article-meta-item{font-size:0.78rem;color:#888;}
+.article-body p{font-size:0.92rem;color:#444;line-height:1.8;margin-bottom:1rem;}
+.article-body h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:#1a1a1a;margin:1.5rem 0 0.75rem;}
+.article-body ul{padding-left:1.5rem;margin-bottom:1rem;}
+.article-body li{font-size:0.9rem;color:#555;line-height:1.7;margin-bottom:4px;}
+
+@media(max-width:768px){
+  .hero-inner,.stats-inner,.services-grid,.port-grid,.footer-grid,.about-grid,.team-grid,.testi-grid,.process-steps-grid{grid-template-columns:1fr;}
+  .mock-cards{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .nav-links.mobile-open{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:#fff;padding:1.5rem 5%;border-bottom:1px solid rgba(0,0,0,0.06);gap:1.5rem;z-index:99;}
+  .form-grid{grid-template-columns:1fr;}
+  .port-metrics,.pricing-row,.budget-options,.contact-info-grid{grid-template-columns:1fr 1fr;}
+  .modal-header,.modal-body{padding-left:1.5rem;padding-right:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="scrollTo(0,0)">Luminary<span>.</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services" onclick="closeMobileMenu()">Services</a></li>
+      <li><a href="#portfolio" onclick="closeMobileMenu()">Portfolio</a></li>
+      <li><a href="#about" onclick="closeMobileMenu()">About</a></li>
+      <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="openModal('quoteModal')">Get a Quote</button>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">✦ Award-Winning Web Studio</div>
+      <h1>We Build <em>Beautiful</em> Digital Experiences</h1>
+      <p>Premium WordPress websites, landing pages, and e-commerce stores that convert visitors into loyal customers. Crafted with intention.</p>
+      <div class="btn-group">
+        <a href="#portfolio" class="btn-primary">View Our Work</a>
+        <button class="btn-outline" onclick="openModal('quoteModal')">Start a Project</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="browser-bar">
+        <div class="browser-dot" style="background:#ff5f57;"></div>
+        <div class="browser-dot" style="background:#febc2e;"></div>
+        <div class="browser-dot" style="background:#28c840;"></div>
+        <div class="browser-url">luminarystudio.com</div>
+      </div>
+      <div class="mockup-content">
+        <div class="mock-header">
+          <div class="mock-logo">Luminary<span style="color:#c9a84c;">.</span></div>
+          <div class="mock-nav"><span>Work</span><span>About</span><span>Contact</span></div>
+        </div>
+        <div class="mock-hero-img">🌟</div>
+        <div class="mock-text"></div>
+        <div class="mock-text short"></div>
+        <div class="mock-text gold"></div>
+        <div class="mock-cards">
+          <div class="mock-card"><div class="mock-card-icon"></div><div class="mock-card-line"></div><div class="mock-card-line" style="width:60%;"></div></div>
+          <div class="mock-card"><div class="mock-card-icon" style="background:#1a1a1a22;"></div><div class="mock-card-line"></div><div class="mock-card-line" style="width:50%;"></div></div>
+          <div class="mock-card"><div class="mock-card-icon" style="background:#28c84022;"></div><div class="mock-card-line"></div><div class="mock-card-line" style="width:70%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div><div class="stat-num">150+</div><div class="stat-label">Projects Delivered</div></div>
+    <div><div class="stat-num">98%</div><div class="stat-label">Client Satisfaction</div></div>
+    <div><div class="stat-num">5+</div><div class="stat-label">Years of Excellence</div></div>
+    <div><div class="stat-num">40+</div><div class="stat-label">Awards Won</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Services Built for Growth</h2>
+    <p class="section-sub">From strategy to launch, we deliver complete digital solutions that make your brand stand out in a crowded market.</p>
+    <div class="services-grid">
+      <div class="service-card" onclick="openServiceModal('uiux')"><div class="service-icon">🎨</div><div class="service-title">UI/UX Design</div><div class="service-desc">User-centered designs that are intuitive, beautiful, and optimized for conversions and engagement.</div></div>
+      <div class="service-card" onclick="openServiceModal('wordpress')"><div class="service-icon">⚙️</div><div class="service-title">WordPress Development</div><div class="service-desc">Custom WordPress sites built for speed, security, and scalability — no templates, pure craft.</div></div>
+      <div class="service-card" onclick="openServiceModal('ecommerce')"><div class="service-icon">🛒</div><div class="service-title">E-Commerce</div><div class="service-desc">WooCommerce stores engineered to sell — fast, secure, and conversion-optimized from day one.</div></div>
+      <div class="service-card" onclick="openServiceModal('seo')"><div class="service-icon">📈</div><div class="service-title">SEO & Performance</div><div class="service-desc">Technical SEO, Core Web Vitals optimization, and content strategy to rank and retain traffic.</div></div>
+      <div class="service-card" onclick="openServiceModal('maintenance')"><div class="service-icon">🔧</div><div class="service-title">Maintenance & Support</div><div class="service-desc">Monthly care plans with updates, backups, security monitoring, and priority support included.</div></div>
+      <div class="service-card" onclick="openServiceModal('responsive')"><div class="service-icon">📱</div><div class="service-title">Responsive Design</div><div class="service-desc">Pixel-perfect layouts that look stunning on every device — desktop, tablet, and mobile.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="section-inner">
+    <div class="section-tag">Our Work</div>
+    <h2 class="section-title">Selected Projects</h2>
+    <p class="section-sub">A curated selection of websites we've designed and built for clients across industries.</p>
+    <div class="port-grid">
+      <div class="port-item" onclick="openPortfolioModal('prestige')"><div class="port-img" style="background:linear-gradient(135deg,#f8f0e0,#e8d5a0);">🏡</div><div class="port-overlay"><div class="port-tag">REAL ESTATE</div><div class="port-name">Prestige Homes</div><div class="port-view">View Case Study →</div></div></div>
+      <div class="port-item" onclick="openPortfolioModal('medcare')"><div class="port-img" style="background:linear-gradient(135deg,#e8f4f0,#c5e8df);">💊</div><div class="port-overlay"><div class="port-tag">HEALTHCARE</div><div class="port-name">MedCare Clinic</div><div class="port-view">View Case Study →</div></div></div>
+      <div class="port-item" onclick="openPortfolioModal('velour')"><div class="port-img" style="background:linear-gradient(135deg,#f0e8f8,#d8c0f0);">👗</div><div class="port-overlay"><div class="port-tag">FASHION</div><div class="port-name">Velour Brand</div><div class="port-view">View Case Study →</div></div></div>
+      <div class="port-item" onclick="openPortfolioModal('maison')"><div class="port-img" style="background:linear-gradient(135deg,#f8e8e8,#f0c0c0);">🍽️</div><div class="port-overlay"><div class="port-tag">RESTAURANT</div><div class="port-name">Maison Bistro</div><div class="port-view">View Case Study →</div></div></div>
+      <div class="port-item" onclick="openPortfolioModal('apex')"><div class="port-img" style="background:linear-gradient(135deg,#e8f0f8,#b0cce8);">💼</div><div class="port-overlay"><div class="port-tag">CORPORATE</div><div class="port-name">Apex Finance</div><div class="port-view">View Case Study →</div></div></div>
+      <div class="port-item" onclick="openPortfolioModal('learnsphere')"><div class="port-img" style="background:linear-gradient(135deg,#f8f8e8,#e0e0a0);">🎓</div><div class="port-overlay"><div class="port-tag">EDUCATION</div><div class="port-name">LearnSphere</div><div class="port-view">View Case Study →</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img">🏆</div>
+        <div class="about-badge-float">
+          <div class="num">5+</div>
+          <div class="label">Years crafting<br>premium web</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-tag">About Us</div>
+        <h2>A Studio Built on Craft & Results</h2>
+        <p>Luminary Studio was founded in 2019 with one conviction: that small and medium businesses deserve world-class digital design — not templated shortcuts. We're a boutique team of designers, developers, and strategists based in Pakistan, working with clients globally.</p>
+        <p>Every project begins with deep listening. We study your market, your competitors, and your customers before a single pixel is placed. The result is a website that feels inevitable — perfectly fitted to your brand and built to grow.</p>
+        <div class="about-values">
+          <div class="about-value">
+            <div class="value-dot">✦</div>
+            <div class="value-text"><strong>Craft Over Templates</strong><span>Every site is built from the ground up, tailored to your identity.</span></div>
+          </div>
+          <div class="about-value">
+            <div class="value-dot">📊</div>
+            <div class="value-text"><strong>Results-Driven Design</strong><span>We measure success by your business outcomes, not just aesthetics.</span></div>
+          </div>
+          <div class="about-value">
+            <div class="value-dot">🤝</div>
+            <div class="value-text"><strong>Partnership Mindset</strong><span>We're invested in your long-term success, not just the launch.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="team-section">
+      <div class="team-title">Meet the Team</div>
+      <div class="team-grid">
+        <div class="team-card" onclick="openTeamModal('eman')" style="cursor:pointer;">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#c9a84c,#f0d080);">EL</div>
+          <div class="team-name">Eman Latif</div>
+          <div class="team-role">Founder & Creative Director</div>
+        </div>
+        <div class="team-card" onclick="openTeamModal('ali')" style="cursor:pointer;">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#1a1a1a,#3a3a3a);color:#c9a84c;">AK</div>
+          <div class="team-name">Ali Karim</div>
+          <div class="team-role">Lead WordPress Developer</div>
+        </div>
+        <div class="team-card" onclick="openTeamModal('sara')" style="cursor:pointer;">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#e8f4f0,#c5e8df);color:#1a6a50;">SR</div>
+          <div class="team-name">Sara Raza</div>
+          <div class="team-role">UI/UX Designer</div>
+        </div>
+        <div class="team-card" onclick="openTeamModal('zain')" style="cursor:pointer;">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#f0e8f8,#d8c0f0);color:#5a2a8a;">ZM</div>
+          <div class="team-name">Zain Mirza</div>
+          <div class="team-role">SEO & Growth Strategist</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-inner">
+    <div class="section-tag">Client Love</div>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-sub" style="margin-bottom:3rem;">Real results, real people. Here's what our clients say about working with Luminary Studio.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Luminary transformed our outdated website into a stunning digital experience. Our inquiries tripled within the first month of launch."</p>
+        <div class="testi-person">
+          <div class="testi-av" style="background:linear-gradient(135deg,#c9a84c,#f0d080);color:#1a1a1a;">AK</div>
+          <div class="testi-info"><strong>Ahmed Khan</strong><span>CEO, Nexus Consulting</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Our WooCommerce store went live and first-week sales blew past our entire previous month. The design quality is unmatched."</p>
+        <div class="testi-person">
+          <div class="testi-av" style="background:linear-gradient(135deg,#f0e8f8,#d8c0f0);color:#5a2a8a;">FZ</div>
+          <div class="testi-info"><strong>Fatima Zahra</strong><span>Founder, Velour Brand</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Professional, on-time, and the results speak for themselves. We now rank #1 in Karachi for our key search terms."</p>
+        <div class="testi-person">
+          <div class="testi-av" style="background:linear-gradient(135deg,#e8f0f8,#b0cce8);color:#1a4a7a;">HS</div>
+          <div class="testi-info"><strong>Hassan Sheikh</strong><span>Director, Apex Finance</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="process-section">
+  <div class="process-inner">
+    <div class="section-tag">Our Process</div>
+    <h2 class="section-title">How We Work</h2>
+    <p class="section-sub">A proven process refined over 5 years and 150+ projects. You always know what's happening and what's next.</p>
+    <div class="process-steps-grid">
+      <div class="proc-step">
+        <div class="proc-num">01</div>
+        <div class="proc-icon">🔍</div>
+        <div class="proc-title">Discovery</div>
+        <div class="proc-desc">We learn your brand, goals, audience, and competition deeply before designing a single element.</div>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">02</div>
+        <div class="proc-icon">✏️</div>
+        <div class="proc-title">Design</div>
+        <div class="proc-desc">High-fidelity mockups in Figma, reviewed and refined until every detail feels perfect.</div>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">03</div>
+        <div class="proc-icon">⚙️</div>
+        <div class="proc-title">Development</div>
+        <div class="proc-desc">Clean, fast WordPress code. Tested across devices, browsers, and screen sizes.</div>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">04</div>
+        <div class="proc-icon">🚀</div>
+        <div class="proc-title">Launch & Grow</div>
+        <div class="proc-desc">Full launch checklist, training, and ongoing support so your site keeps performing.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-box">
+    <h2>Ready to Build Something Great?</h2>
+    <p>Let's turn your vision into a high-performing website that your customers will love. We're taking on select new projects this quarter.</p>
+    <button class="btn-primary" onclick="openModal('quoteModal')">Start Your Project →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Luminary<span>.</span></div>
+        <p class="footer-desc">Premium web design studio crafting beautiful digital experiences for brands that want to stand out.</p>
+        <div class="social-links">
+          <div class="social-link" onclick="showToast('📱 Follow us on Instagram @luminarystudio')">📸</div>
+          <div class="social-link" onclick="showToast('💼 Connect on LinkedIn: Luminary Studio')">💼</div>
+          <div class="social-link" onclick="showToast('🐦 Follow on Twitter @luminarystudio')">🐦</div>
+          <div class="social-link" onclick="showToast('📘 Like on Facebook: Luminary Studio')">📘</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><button onclick="openServiceModal('wordpress')">WordPress Design</button></li>
+          <li><button onclick="openServiceModal('ecommerce')">E-Commerce</button></li>
+          <li><button onclick="openServiceModal('uiux')">UI/UX Design</button></li>
+          <li><button onclick="openServiceModal('seo')">SEO</button></li>
+          <li><button onclick="openServiceModal('maintenance')">Maintenance</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#portfolio">Our Work</a></li>
+          <li><button onclick="openModal('careersModal')">Careers</button></li>
+          <li><button onclick="openModal('blogModal')">Blog</button></li>
+          <li><button onclick="openModal('contactModal')">Contact</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:emanlatif6162@gmail.com">emanlatif6162@gmail.com</a></li>
+          <li><a href="tel:+923001234567">+92 300 123 4567</a></li>
+          <li><button onclick="openModal('contactModal')">Karachi, Pakistan 📍</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Luminary Studio. All rights reserved.</p>
+      <p style="color:#444;">Built with ❤️ in Karachi, Pakistan</p>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-badge">📁 DEMO · Eman Latif</div>
+<div class="toast" id="toast"></div>
+
+<!-- ============================= MODALS ============================= -->
+
+<!-- QUOTE MODAL -->
+<div class="modal-overlay" id="quoteModal">
+  <div class="modal-box md">
+    <button class="modal-close" onclick="closeModal('quoteModal')">✕</button>
+    <div class="modal-header">
+      <div class="modal-tag">Get Started</div>
+      <h2 class="modal-title">Request a Quote</h2>
+      <p class="modal-sub">Tell us about your project and we'll get back to you within 24 hours with a tailored proposal.</p>
+    </div>
+    <div class="modal-body">
+      <div id="quoteForm">
+        <div class="form-grid">
+          <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name" id="qName"/></div>
+          <div class="form-group"><label>Email Address *</label><input type="email" placeholder="hello@yourcompany.com" id="qEmail"/></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+92 300 0000000" id="qPhone"/></div>
+          <div class="form-group"><label>Company / Brand</label><input type="text" placeholder="Your company name" id="qCompany"/></div>
+          <div class="form-group full">
+            <label>Service Needed *</label>
+            <select id="qService">
+              <option value="">Select a service...</option>
+              <option>WordPress Website</option>
+              <option>E-Commerce Store</option>
+              <option>UI/UX Design</option>
+              <option>SEO & Performance</option>
+              <option>Website Redesign</option>
+              <option>Maintenance & Support</option>
+              <option>Full Package (Design + Dev + SEO)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Budget Range</label>
+            <div class="budget-options">
+              <div class="budget-option"><input type="radio" name="budget" id="b1" value="Under $500"/><label for="b1">Under $500</label></div>
+              <div class="budget-option"><input type="radio" name="budget" id="b2" value="$500–$1,500"/><label for="b2">$500 – $1,500</label></div>
+              <div class="budget-option"><input type="radio" name="budget" id="b3" value="$1.5k–$3k"/><label for="b3">$1.5k – $3k</label></div>
+              <div class="budget-option"><input type="radio" name="budget" id="b4" value="$3k–$6k"/><label for="b4">$3k – $6k</label></div>
+              <div class="budget-option"><input type="radio" name="budget" id="b5" value="$6,000+"/><label for="b5">$6,000+</label></div>
+              <div class="budget-option"><input type="radio" name="budget" id="b6" value="Not sure"/><label for="b6">Not sure yet</label></div>
+            </div>
+          </div>
+          <div class="form-group full"><label>Timeline</label><select id="qTimeline"><option value="">When do you need this?</option><option>ASAP (under 2 weeks)</option><option>1 Month</option><option>2–3 Months</option><option>Flexible</option></select></div>
+          <div class="form-group full"><label>Project Description *</label><textarea placeholder="Describe your project, goals, and any specific requirements..." id="qMessage"></textarea></div>
+        </div>
+        <button class="form-submit" onclick="submitQuote()">Send My Request →</button>
+      </div>
+      <div class="form-success" id="quoteSuccess">
+        <div class="success-icon">✅</div>
+        <h3>Request Sent Successfully!</h3>
+        <p>Thank you! We'll review your project details and get back to you within <strong>24 hours</strong> with a personalized proposal.</p>
+        <br>
+        <button class="btn-dark" onclick="closeModal('quoteModal')" style="margin:0 auto;display:block;">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO MODAL -->
+<div class="modal-overlay" id="portfolioModal">
+  <div class="modal-box md">
+    <button class="modal-close" onclick="closeModal('portfolioModal')">✕</button>
+    <div class="modal-header" id="portModalHeader"></div>
+    <div class="modal-body" id="portModalBody"></div>
+  </div>
+</div>
+
+<!-- SERVICE MODAL -->
+<div class="modal-overlay" id="serviceModal">
+  <div class="modal-box md">
+    <button class="modal-close" onclick="closeModal('serviceModal')">✕</button>
+    <div class="modal-header" id="svcModalHeader"></div>
+    <div class="modal-body" id="svcModalBody"></div>
+  </div>
+</div>
+
+<!-- TEAM MODAL -->
+<div class="modal-overlay" id="teamModal">
+  <div class="modal-box sm">
+    <button class="modal-close" onclick="closeModal('teamModal')">✕</button>
+    <div class="modal-header" id="teamModalHeader"></div>
+    <div class="modal-body" id="teamModalBody"></div>
+  </div>
+</div>
+
+<!-- CAREERS MODAL -->
+<div class="modal-overlay" id="careersModal">
+  <div class="modal-box md">
+    <button class="modal-close" onclick="closeModal('careersModal')">✕</button>
+    <div class="modal-header">
+      <div class="modal-tag">Join Our Team</div>
+      <h2 class="modal-title">Open Positions</h2>
+      <p class="modal-sub">We're a small, passionate team. When we hire, we hire for character and craft. We're currently looking for:</p>
+    </div>
+    <div class="modal-body">
+      <div class="job-card">
+        <div class="job-top"><div class="job-title">WordPress Developer</div><div class="job-badge">Full-Time</div></div>
+        <div class="job-meta"><span>📍 Remote (Pakistan)</span><span>💰 Competitive</span><span>🕐 Flexible Hours</span></div>
+        <div class="job-desc">We're looking for a skilled WordPress developer with 2+ years of experience building custom themes and plugins. You should be comfortable with ACF, WooCommerce, and basic performance optimization.</div>
+        <button class="job-apply" onclick="applyJob('WordPress Developer')">Apply Now</button>
+      </div>
+      <div class="job-card">
+        <div class="job-top"><div class="job-title">UI/UX Designer</div><div class="job-badge">Part-Time</div></div>
+        <div class="job-meta"><span>📍 Remote</span><span>💰 Project-Based</span><span>🕐 10–15 hrs/week</span></div>
+        <div class="job-desc">We need a talented designer who thinks in systems. Proficiency in Figma is required. Strong portfolio showing web and app design — especially landing pages and e-commerce flows.</div>
+        <button class="job-apply" onclick="applyJob('UI/UX Designer')">Apply Now</button>
+      </div>
+      <div class="job-card">
+        <div class="job-top"><div class="job-title">SEO Specialist</div><div class="job-badge">Contract</div></div>
+        <div class="job-meta"><span>📍 Remote</span><span>💰 Retainer</span><span>🕐 Flexible</span></div>
+        <div class="job-desc">Help our clients grow organically. Hands-on experience with technical SEO, keyword research, content strategy, and tools like Ahrefs or SEMrush. WooCommerce SEO experience is a plus.</div>
+        <button class="job-apply" onclick="applyJob('SEO Specialist')">Apply Now</button>
+      </div>
+      <div class="job-card">
+        <div class="job-top"><div class="job-title">Business Development Executive</div><div class="job-badge">Commission</div></div>
+        <div class="job-meta"><span>📍 Karachi, Pakistan</span><span>💰 Commission + Bonus</span></div>
+        <div class="job-desc">Help us grow our client base by identifying and reaching out to potential clients. Strong communication skills and understanding of web services. No tech background required.</div>
+        <button class="job-apply" onclick="applyJob('Business Development Executive')">Apply Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG MODAL -->
+<div class="modal-overlay" id="blogModal">
+  <div class="modal-box md">
+    <button class="modal-close" onclick="closeModal('blogModal')">✕</button>
+    <div class="modal-header">
+      <div class="modal-tag">Insights & Resources</div>
+      <h2 class="modal-title">Luminary Blog</h2>
+      <p class="modal-sub">Practical guides, design tips, and business insights — written for business owners and founders.</p>
+    </div>
+    <div class="modal-body">
+      <div class="blog-card">
+        <div class="blog-thumb">🚀</div>
+        <div>
+          <div class="blog-cat">WordPress</div>
+          <div class="blog-title-link" onclick="openArticleModal('wp2025')">10 Things Your WordPress Website Must Have in 2025</div>
+          <div class="blog-meta">June 12, 2025 · 6 min read</div>
+          <div class="blog-excerpt">From Core Web Vitals to mobile-first layouts — the non-negotiables that separate a professional site from a forgettable one.</div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">🛒</div>
+        <div>
+          <div class="blog-cat">E-Commerce</div>
+          <div class="blog-title-link" onclick="openArticleModal('wooconv')">How We Doubled Conversions for a WooCommerce Store</div>
+          <div class="blog-meta">May 28, 2025 · 8 min read</div>
+          <div class="blog-excerpt">A case study walkthrough: the exact design and UX changes that moved the needle from 1.8% to 4.3% conversion rate.</div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">🎨</div>
+        <div>
+          <div class="blog-cat">Design</div>
+          <div class="blog-title-link" onclick="openArticleModal('color')">Why Your Color Palette is Costing You Customers</div>
+          <div class="blog-meta">May 10, 2025 · 5 min read</div>
+          <div class="blog-excerpt">Color psychology isn't optional for brands — it's a direct lever on trust, perception, and buying behavior.</div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">📈</div>
+        <div>
+          <div class="blog-cat">SEO</div>
+          <div class="blog-title-link" onclick="openArticleModal('seochecklist')">The SEO Checklist We Run on Every Website We Launch</div>
+          <div class="blog-meta">April 22, 2025 · 7 min read</div>
+          <div class="blog-excerpt">Schema markup, sitemap config, Core Web Vitals, redirect audits — our 40-point checklist, made public.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE MODAL -->
+<div class="modal-overlay" id="articleModal">
+  <div class="modal-box md">
+    <button class="modal-close" onclick="closeModal('articleModal')">✕</button>
+    <div class="modal-header" id="articleModalHeader"></div>
+    <div class="modal-body" id="articleModalBody"></div>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal-box md">
+    <button class="modal-close" onclick="closeModal('contactModal')">✕</button>
+    <div class="modal-header">
+      <div class="modal-tag">Get in Touch</div>
+      <h2 class="modal-title">Contact Us</h2>
+      <p class="modal-sub">We'd love to hear about your project. Reach out through any of these channels and we'll respond within 24 hours.</p>
+    </div>
+    <div class="modal-body">
+      <div class="map-placeholder">📍 Karachi, Pakistan · Available Worldwide</div>
+      <div class="contact-info-grid">
+        <div class="contact-info-box">
+          <div class="contact-info-icon">📧</div>
+          <div><div class="contact-info-label">Email</div><div class="contact-info-value"><a href="mailto:emanlatif6162@gmail.com">emanlatif6162@gmail.com</a></div></div>
+        </div>
+        <div class="contact-info-box">
+          <div class="contact-info-icon">📱</div>
+          <div><div class="contact-info-label">Phone / WhatsApp</div><div class="contact-info-value"><a href="tel:+923001234567">+92 300 123 4567</a></div></div>
+        </div>
+        <div class="contact-info-box">
+          <div class="contact-info-icon">🕐</div>
+          <div><div class="contact-info-label">Working Hours</div><div class="contact-info-value">Mon–Sat, 10am – 7pm PKT</div></div>
+        </div>
+        <div class="contact-info-box">
+          <div class="contact-info-icon">🌍</div>
+          <div><div class="contact-info-label">Location</div><div class="contact-info-value">Karachi, Pakistan<br>Working with clients globally</div></div>
+        </div>
+      </div>
+      <div class="form-group"><label>Send a Quick Message</label><textarea placeholder="Tell us about your project..." id="contactMsg" style="min-height:80px;"></textarea></div>
+      <button class="form-submit" onclick="sendContactMsg()">Send Message via WhatsApp →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// MODAL SYSTEM
+function openModal(id){
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeAllModals(){
+  document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('open'));
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+  overlay.addEventListener('click',function(e){if(e.target===this)closeModal(this.id);});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAllModals();});
+
+function scrollToSection(id){
+  setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});},100);
+}
+
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('mobile-open');}
+function closeMobileMenu(){document.getElementById('navLinks').classList.remove('mobile-open');}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// QUOTE FORM
+function submitQuote(){
+  const name=document.getElementById('qName').value.trim();
+  const email=document.getElementById('qEmail').value.trim();
+  const service=document.getElementById('qService').value;
+  const msg=document.getElementById('qMessage').value.trim();
+  if(!name||!email||!service||!msg){showToast('⚠️ Please fill in all required fields.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast('⚠️ Please enter a valid email address.');return;}
+  document.getElementById('quoteForm').style.display='none';
+  document.getElementById('quoteSuccess').style.display='block';
+}
+
+// PORTFOLIO DATA
+const portfolioData={
+  prestige:{tag:'REAL ESTATE',name:'Prestige Homes',emoji:'🏡',bg:'linear-gradient(135deg,#f8f0e0,#e8d5a0)',tagline:'A luxury real estate platform that turned browsers into buyers.',challenge:'Prestige Homes had an outdated website with poor mobile performance. Leads were low despite strong inventory, and the brand felt generic and untrustworthy.',solution:'We designed a luxury-first website with immersive property galleries, interactive map search, and a streamlined inquiry system. Custom WordPress + ACF architecture made listings effortless to manage.',result:'Within 3 months, qualified lead volume increased by 180% and average session duration doubled to 4+ minutes.',metrics:[{n:'180%',l:'Lead Growth'},{n:'4.2min',l:'Avg Session'},{n:'98',l:'PageSpeed Score'}],tech:['WordPress','ACF','Google Maps API','WooCommerce','Yoast SEO']},
+  medcare:{tag:'HEALTHCARE',name:'MedCare Clinic',emoji:'💊',bg:'linear-gradient(135deg,#e8f4f0,#c5e8df)',tagline:'A clinical website that builds trust before the patient walks in.',challenge:'MedCare had no online booking and relied entirely on phone calls. Their old site had no mobile version and looked outdated, reducing patient confidence.',solution:'We built a clean WordPress site with integrated appointment booking, doctor profiles, and service pages optimized for local SEO. A patient portal teaser was added for phase 2.',result:'Online appointment bookings launched from 0 to 90% of total bookings. Google search traffic grew 240% in 4 months.',metrics:[{n:'90%',l:'Online Bookings'},{n:'240%',l:'Search Traffic'},{n:'4.9★',l:'Google Rating'}],tech:['WordPress','Bookly Plugin','Local SEO','WP Forms','WPML']},
+  velour:{tag:'FASHION',name:'Velour Brand',emoji:'👗',bg:'linear-gradient(135deg,#f0e8f8,#d8c0f0)',tagline:'A fashion-forward e-commerce experience that makes shopping feel editorial.',challenge:'Velour was selling through Instagram DMs with no real e-commerce. They needed a store that matched their high-end aesthetic while being easy to manage solo.',solution:'We built a WooCommerce store with editorial-style layout, lookbook functionality, Instagram feed integration, and a streamlined checkout with COD + EasyPaisa payment options.',result:'First month online revenue exceeded 6 months of DM sales combined. Cart abandonment reduced to 18% (industry avg: 70%).',metrics:[{n:'6×',l:'Month 1 Revenue'},{n:'18%',l:'Cart Abandon'},{n:'3.1%',l:'Conv. Rate'}],tech:['WooCommerce','Elementor Pro','EasyPaisa API','Instagram Feed','Klaviyo']},
+  maison:{tag:'RESTAURANT',name:'Maison Bistro',emoji:'🍽️',bg:'linear-gradient(135deg,#f8e8e8,#f0c0c0)',tagline:'A dining website as elegant as the restaurant itself.',challenge:'Maison Bistro had beautiful food but a forgettable online presence. No online reservation system, a broken menu PDF, and zero local SEO visibility.',solution:'We crafted a warm WordPress site with OpenTable reservation integration, a dynamic digital menu, photo-heavy hero sections, and a Google Business profile revamp.',result:'Table reservations via website went from 0 to 60+ per week. The restaurant now ranks #1 for "fine dining Karachi".',metrics:[{n:'60+',l:'Weekly Reservations'},{n:'#1',l:'Local SEO Rank'},{n:'320%',l:'Profile Views'}],tech:['WordPress','OpenTable','Custom Menu Plugin','Schema Markup','Google My Business']},
+  apex:{tag:'CORPORATE',name:'Apex Finance',emoji:'💼',bg:'linear-gradient(135deg,#e8f0f8,#b0cce8)',tagline:'Credibility and clarity — two things every finance firm needs online.',challenge:'Apex Finance needed a website that communicated trust and authority to high-net-worth clients. Their old site was template-based and failed to differentiate them from competitors.',solution:'We built a sophisticated corporate site with strong typographic hierarchy, client portal teaser, interactive team directory, and detailed regulatory compliance info.',result:'Average deal size from web leads increased by $40K. Time on site doubled and new client consultations up 75%.',metrics:[{n:'75%',l:'More Consultations'},{n:'+$40K',l:'Avg Deal Size'},{n:'2×',l:'Time on Site'}],tech:['WordPress','Custom Theme','Gravity Forms','CRM Integration','SSL + Security Hardening']},
+  learnsphere:{tag:'EDUCATION',name:'LearnSphere',emoji:'🎓',bg:'linear-gradient(135deg,#f8f8e8,#e0e0a0)',tagline:'A learning platform that scales with students, not against them.',challenge:'LearnSphere offered tutoring and courses but had no central platform. Students enrolled via WhatsApp and content was scattered across Google Drive and YouTube.',solution:'We built a full LMS on WordPress using LearnDash — with course creation, student dashboards, quiz engines, certificates, and payment integration. Completely managed by the small internal team.',result:'Enrollment went from 45 manual students to 800+ platform-managed students in 6 months. Support workload dropped by 60%.',metrics:[{n:'800+',l:'Students Enrolled'},{n:'60%',l:'Less Support Time'},{n:'4.8★',l:'Student Rating'}],tech:['WordPress','LearnDash LMS','Stripe / EasyPaisa','BuddyBoss','WP Cron Jobs']}
+};
+
+function openPortfolioModal(key){
+  const d=portfolioData[key];if(!d)return;
+  document.getElementById('portModalHeader').innerHTML=`<div class="modal-tag">${d.tag}</div><h2 class="modal-title">${d.name}</h2><p class="modal-sub">${d.tagline}</p>`;
+  document.getElementById('portModalBody').innerHTML=`
+    <div class="port-modal-hero" style="background:${d.bg}">${d.emoji}</div>
+    <div class="port-metrics">${d.metrics.map(m=>`<div class="port-metric"><div class="m-num">${m.n}</div><div class="m-label">${m.l}</div></div>`).join('')}</div>
+    <div class="port-section"><h4>The Challenge</h4><p>${d.challenge}</p></div>
+    <div class="port-section"><h4>Our Solution</h4><p>${d.solution}</p></div>
+    <div class="port-section"><h4>The Result</h4><p>${d.result}</p></div>
+    <div class="port-section"><h4>Tech Stack</h4><div class="tech-tags">${d.tech.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div></div>
+    <div class="port-cta-row">
+      <button class="btn-primary" onclick="closeModal('portfolioModal');openModal('quoteModal')">Start a Similar Project</button>
+      <button class="btn-dark" onclick="showToast('Live demo available on request 📩')">View Live Site</button>
+    </div>`;
+  openModal('portfolioModal');
+}
+
+// SERVICE DATA
+const serviceData={
+  uiux:{icon:'🎨',title:'UI/UX Design',tag:'Design Services',desc:'User-centered design that converts. We craft interfaces grounded in research, tested for usability, and refined until every interaction feels effortless.',steps:[{n:'01',title:'Discovery & Research',detail:'We audit your existing experience, study competitors, and define your user personas and key flows.'},{n:'02',title:'Wireframing',detail:'Low-fidelity wireframes map every screen and state before any visual design begins.'},{n:'03',title:'Visual Design',detail:'High-fidelity mockups in Figma with full component library, color system, and typography scale.'},{n:'04',title:'Handoff & QA',detail:'Developer-ready Figma files with annotations, plus design QA during development.'}],pricing:[{n:'Starter',p:'$350',note:'Single landing page'},{n:'Growth',p:'$900',note:'Up to 8 screens',featured:true},{n:'Premium',p:'$2,200+',note:'Full product design'}]},
+  wordpress:{icon:'⚙️',title:'WordPress Development',tag:'Development Services',desc:'No page builders. No bloated templates. Every site is hand-coded for performance, security, and long-term scalability — then handed to you with full training.',steps:[{n:'01',title:'Strategy & Planning',detail:'Sitemap, content architecture, and technical requirements are defined before any code is written.'},{n:'02',title:'Custom Theme Dev',detail:'Bespoke WordPress theme built with clean, semantic HTML and optimized CSS.'},{n:'03',title:'Plugin & Integration',detail:'Careful plugin selection, custom ACF setups, and API integrations for forms, CRM, or e-commerce.'},{n:'04',title:'Launch & Training',detail:'Full launch checklist, security hardening, and a 1-hour handover session so your team can manage it confidently.'}],pricing:[{n:'Basic',p:'$600',note:'5-page website'},{n:'Standard',p:'$1,400',note:'Up to 12 pages',featured:true},{n:'Enterprise',p:'$3,500+',note:'Custom complex builds'}]},
+  ecommerce:{icon:'🛒',title:'E-Commerce Development',tag:'WooCommerce Services',desc:'WooCommerce stores designed to sell. From product architecture to checkout flow, every decision is made to reduce friction and increase conversions.',steps:[{n:'01',title:'Product & Category Strategy',detail:'We structure your catalog for both SEO and UX — making products easy to find and hard to resist.'},{n:'02',title:'Store Design',detail:'Custom product pages, cart, and checkout designed with conversion rate optimization principles.'},{n:'03',title:'Payment & Shipping',detail:'Integration with Stripe, PayPal, JazzCash, EasyPaisa, and custom shipping rules.'},{n:'04',title:'Analytics & Optimization',detail:'Google Analytics 4, conversion tracking, and heatmap setup for ongoing optimization.'}],pricing:[{n:'Starter',p:'$900',note:'Up to 50 products'},{n:'Growth',p:'$2,200',note:'Up to 500 products',featured:true},{n:'Scale',p:'$5,000+',note:'Unlimited + custom'}]},
+  seo:{icon:'📈',title:'SEO & Performance',tag:'Growth Services',desc:'We optimize your site to rank, load fast, and retain traffic. Technical SEO, Core Web Vitals, and content strategy — executed as a unified system.',steps:[{n:'01',title:'Technical Audit',detail:'Full crawl of your site — broken links, indexability issues, page speed, and Core Web Vitals diagnosis.'},{n:'02',title:'Keyword Research',detail:'Intent-matched keyword mapping for every page, built around real search volume and competition data.'},{n:'03',title:'On-Page Optimization',detail:'Title tags, meta descriptions, header hierarchy, schema markup, and internal linking — done right.'},{n:'04',title:'Reporting & Iteration',detail:'Monthly ranking reports with actionable recommendations. We treat SEO as a living strategy.'}],pricing:[{n:'One-Time Audit',p:'$250',note:'Full report + fixes'},{n:'Monthly Retainer',p:'$400/mo',note:'Ongoing SEO management',featured:true},{n:'Full Package',p:'$1,200',note:'Audit + 3mo retainer'}]},
+  maintenance:{icon:'🔧',title:'Maintenance & Support',tag:'Care Plans',desc:'Your website after launch is not a set-and-forget asset. We manage updates, security, backups, and performance so you can focus on running your business.',steps:[{n:'01',title:'Weekly Updates',detail:'WordPress core, plugin, and theme updates — tested in staging before touching your live site.'},{n:'02',title:'Daily Backups',detail:'Automated off-site backups with 30-day history. One-click restore if anything goes wrong.'},{n:'03',title:'Security Monitoring',detail:'24/7 malware scanning, firewall rules, and bot protection. We catch threats before they cause damage.'},{n:'04',title:'Priority Support',detail:'Submit tasks via your client portal. Most requests handled within 1 business day.'}],pricing:[{n:'Basic Care',p:'$79/mo',note:'Updates + backups'},{n:'Pro Care',p:'$149/mo',note:'+ Security + support',featured:true},{n:'Agency Care',p:'$299/mo',note:'Full management'}]},
+  responsive:{icon:'📱',title:'Responsive Design',tag:'Design Services',desc:'Over 60% of web traffic is mobile. We design mobile-first, then scale up — so your site looks and performs perfectly on every screen, every time.',steps:[{n:'01',title:'Mobile-First Design',detail:'We begin design at 375px mobile width — building up to tablet and desktop, never the reverse.'},{n:'02',title:'Breakpoint Engineering',detail:'Custom breakpoints defined for your specific content, not just generic sm/md/lg defaults.'},{n:'03',title:'Cross-Device QA',detail:'Tested on real iOS and Android devices, plus emulators for 12+ screen sizes.'},{n:'04',title:'Performance on Mobile',detail:'Image optimization, lazy loading, and minimal JS ensure fast loads on slower mobile connections.'}],pricing:[{n:'Add-On',p:'$200',note:'On existing project'},{n:'Responsive Audit',p:'$150',note:'Diagnosis + fixes',featured:true},{n:'Full Redesign',p:'Custom',note:'Request a quote'}]}
+};
+
+function openServiceModal(key){
+  const d=serviceData[key];if(!d)return;
+  document.getElementById('svcModalHeader').innerHTML=`<div class="modal-tag">${d.tag}</div><h2 class="modal-title">${d.title}</h2><p class="modal-sub">${d.desc}</p>`;
+  document.getElementById('svcModalBody').innerHTML=`
+    <div class="service-detail-hero"><div class="service-detail-icon">${d.icon}</div><strong style="font-family:'Playfair Display',serif;font-size:1rem;">Our Process</strong></div>
+    <div class="proc-steps-modal">${d.steps.map(s=>`<div class="proc-step-modal"><div class="step-num">${s.n}</div><div class="step-text"><strong>${s.title}</strong><span>${s.detail}</span></div></div>`).join('')}</div>
+    <h4 style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin:2rem 0 1rem;">Pricing</h4>
+    <div class="pricing-row">${d.pricing.map(p=>`<div class="price-box${p.featured?' featured':''}"><div class="p-name">${p.n}</div><div class="p-price">${p.p}</div><div class="p-note">${p.note}</div></div>`).join('')}</div>
+    <button class="form-submit" style="margin-top:1.5rem;" onclick="closeModal('serviceModal');openModal('quoteModal')">Get a Quote for This Service →</button>`;
+  openModal('serviceModal');
+}
+
+// TEAM DATA
+const teamData={
+  eman:{name:'Eman Latif',role:'Founder & Creative Director',avatar:'EL',avatarBg:'linear-gradient(135deg,#c9a84c,#f0d080)',avatarColor:'#1a1a1a',bio:'Eman founded Luminary Studio in 2019 after 3 years working with international agencies. She leads creative direction and client relationships, ensuring every project meets the studio\'s high standards of craft and performance.',skills:['Brand Strategy','UI/UX Direction','Client Management','Figma','Creative Leadership'],fact:'Has personally reviewed every one of the 150+ projects Luminary has delivered.'},
+  ali:{name:'Ali Karim',role:'Lead WordPress Developer',avatar:'AK',avatarBg:'linear-gradient(135deg,#1a1a1a,#3a3a3a)',avatarColor:'#c9a84c',bio:'Ali is the engine behind every Luminary build. With 6 years of WordPress development experience, he specializes in custom theme architecture, WooCommerce optimization, and performance engineering.',skills:['WordPress','PHP','WooCommerce','ACF','Performance Optimization'],fact:'Achieved a 100 PageSpeed score on 12 consecutive client builds.'},
+  sara:{name:'Sara Raza',role:'UI/UX Designer',avatar:'SR',avatarBg:'linear-gradient(135deg,#e8f4f0,#c5e8df)',avatarColor:'#1a6a50',bio:'Sara brings a rigorous, research-driven approach to every interface she designs. She believes great design is invisible — it just works. Her Figma files are legendary for their organization and detail.',skills:['Figma','User Research','Prototyping','Design Systems','Accessibility'],fact:'Her redesign of a client\'s checkout flow increased conversions by 140% in one month.'},
+  zain:{name:'Zain Mirza',role:'SEO & Growth Strategist',avatar:'ZM',avatarBg:'linear-gradient(135deg,#f0e8f8,#d8c0f0)',avatarColor:'#5a2a8a',bio:'Zain handles the visibility side of every project — making sure the beautiful sites we build actually get found. He combines technical SEO with content strategy to drive sustainable organic growth.',skills:['Technical SEO','Ahrefs','Google Search Console','Content Strategy','Local SEO'],fact:'Moved 8 client sites to page 1 of Google within 90 days of engagement.'}
+};
+
+function openTeamModal(key){
+  const d=teamData[key];if(!d)return;
+  document.getElementById('teamModalHeader').innerHTML=`
+    <div style="display:flex;align-items:center;gap:1.25rem;margin-bottom:1rem;">
+      <div style="width:70px;height:70px;border-radius:50%;background:${d.avatarBg};color:${d.avatarColor};display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;flex-shrink:0;">${d.avatar}</div>
+      <div><h2 class="modal-title" style="font-size:1.5rem;margin-bottom:2px;">${d.name}</h2><p style="font-size:0.85rem;color:#888;">${d.role}</p></div>
+    </div>`;
+  document.getElementById('teamModalBody').innerHTML=`
+    <p style="font-size:0.92rem;color:#555;line-height:1.8;margin-bottom:1.5rem;">${d.bio}</p>
+    <h4 style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#1a1a1a;margin-bottom:0.75rem;">Skills</h4>
+    <div class="tech-tags" style="margin-bottom:1.5rem;">${d.skills.map(s=>`<span class="tech-tag">${s}</span>`).join('')}</div>
+    <div style="background:#f8f6f0;border-radius:10px;padding:1rem;border-left:3px solid #c9a84c;">
+      <div style="font-size:0.7rem;color:#c9a84c;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;">Fun Fact</div>
+      <div style="font-size:0.88rem;color:#444;line-height:1.6;">${d.fact}</div>
+    </div>
+    <button class="form-submit" style="margin-top:1.5rem;" onclick="closeModal('teamModal');openModal('quoteModal')">Work With ${d.name.split(' ')[0]} →</button>`;
+  openModal('teamModal');
+}
+
+// BLOG ARTICLES
+const articleData={
+  wp2025:{emoji:'🚀',cat:'WordPress',title:'10 Things Your WordPress Website Must Have in 2025',date:'June 12, 2025',readtime:'6 min read',body:`
+    <p>The web has changed dramatically. If your WordPress site was built before 2023, chances are it's missing critical features that affect both user experience and search rankings.</p>
+    <h3>1. Core Web Vitals Optimization</h3>
+    <p>Google's Core Web Vitals (LCP, CLS, FID) are now confirmed ranking factors. Every site we build at Luminary must score 90+ on PageSpeed Insights before launch. This means optimized images, minimal JavaScript, and clean hosting.</p>
+    <h3>2. Mobile-First Architecture</h3>
+    <p>Not mobile-responsive — mobile-first. There's a difference. We design for 375px screens first, then scale up. Most of your visitors are on phones; design for them first.</p>
+    <h3>3. Structured Data / Schema Markup</h3>
+    <p>Schema markup helps Google understand your content and can earn you rich snippets in search results — increasing click-through rates dramatically. Local businesses, in particular, should have LocalBusiness schema.</p>
+    <h3>4. SSL + Security Headers</h3>
+    <p>Not just SSL — security headers. X-Frame-Options, Content-Security-Policy, and strict HTTPS enforcement are now expected by browsers and trusted by users.</p>
+    <h3>5. A Cookie Consent System</h3>
+    <p>GDPR and PDPA compliance is no longer optional for any brand serving international audiences. Implement a proper consent management platform, not a fake banner.</p>
+    <ul>
+      <li>Server-side rendering for critical pages</li>
+      <li>Lazy loading for all images and videos</li>
+      <li>CDN for static assets</li>
+      <li>XML sitemap auto-updating</li>
+      <li>404 monitoring and redirect management</li>
+    </ul>`},
+  wooconv:{emoji:'🛒',cat:'E-Commerce',title:'How We Doubled Conversions for a WooCommerce Store',date:'May 28, 2025',readtime:'8 min read',body:`
+    <p>When Velour Brand came to us, they had a conversion rate of 1.8%. After a focused 6-week redesign, it hit 4.3% — more than double. Here's exactly what we did.</p>
+    <h3>The Audit: What We Found</h3>
+    <p>We started with a full conversion audit using Hotjar heatmaps and session recordings. The findings were clear: users were dropping off at the product page (confusing layout), the cart (too many steps), and the checkout (no trust signals).</p>
+    <h3>Fix 1: Product Page Redesign</h3>
+    <p>We moved the Add to Cart button above the fold on mobile. We added a sticky add-to-cart bar that appeared on scroll. We added size guides inline instead of in a separate modal. Result: product-to-cart rate went from 12% to 28%.</p>
+    <h3>Fix 2: Streamlined Checkout</h3>
+    <p>The original checkout had 5 steps. We collapsed it to 2. We added guest checkout prominently. We pre-filled city/province for Pakistani addresses. Cart abandonment dropped from 76% to 18%.</p>
+    <h3>Fix 3: Trust Signals</h3>
+    <p>We added authentic customer reviews with photos, a money-back guarantee badge, delivery timeline estimates, and a "Secure Checkout" indicator. These small additions increased completed checkouts by 34%.</p>
+    <ul>
+      <li>Move CTA above the fold on mobile</li>
+      <li>Reduce checkout to 2 steps maximum</li>
+      <li>Show real customer reviews with photos</li>
+      <li>Add money-back guarantee prominently</li>
+      <li>Enable guest checkout by default</li>
+    </ul>`},
+  color:{emoji:'🎨',cat:'Design',title:"Why Your Color Palette is Costing You Customers",date:'May 10, 2025',readtime:'5 min read',body:`
+    <p>Color is not decoration. It's communication. The palette you choose for your brand directly influences how much visitors trust you, how long they stay, and whether they buy.</p>
+    <h3>The Psychology Behind It</h3>
+    <p>Research consistently shows that color increases brand recognition by up to 80% and can influence purchasing decisions by 85%. But most small business websites choose colors based on personal preference, not psychology.</p>
+    <h3>Common Mistakes We See</h3>
+    <p>Using too many colors (more than 3 primary colors creates visual chaos), choosing colors that clash with the industry standard (a budget finance app using hot pink signals unreliability), and ignoring contrast ratios (poor contrast destroys accessibility and trust).</p>
+    <h3>The Luminary Color Framework</h3>
+    <p>We recommend: one primary brand color, one supporting neutral, one accent for CTAs, and white/near-white for backgrounds. That's it. Discipline in color = sophistication in perception.</p>
+    <h3>Industry Color Cues</h3>
+    <ul>
+      <li>Finance & Legal: Navy, deep grey, gold — signals stability and authority</li>
+      <li>Healthcare: Teal, soft blue, white — signals cleanliness and trust</li>
+      <li>Luxury Goods: Black, gold, deep burgundy — signals exclusivity</li>
+      <li>Food & Hospitality: Warm tones, earthy reds — signals appetite and comfort</li>
+      <li>Tech & SaaS: Electric blue, purple, white — signals innovation</li>
+    </ul>`},
+  seochecklist:{emoji:'📈',cat:'SEO',title:'The SEO Checklist We Run on Every Website We Launch',date:'April 22, 2025',readtime:'7 min read',body:`
+    <p>After 150+ website launches, we've refined our pre-launch SEO checklist to 40 items. Here's the condensed version — the things that matter most.</p>
+    <h3>Technical Foundation</h3>
+    <p>Before anything else: SSL certificate active, XML sitemap submitted to Google Search Console, robots.txt configured correctly, no duplicate content, canonical tags set on all pages, and 301 redirects from any old URLs.</p>
+    <h3>On-Page Essentials</h3>
+    <p>Every page must have a unique title tag (under 60 characters), a unique meta description (under 155 characters), one H1 tag only, and a keyword-aligned URL slug. Images need descriptive alt text — not "image1.jpg".</p>
+    <h3>Schema Markup</h3>
+    <p>We add LocalBusiness schema for local companies, Product schema for e-commerce, Article schema for blog posts, and FAQ schema where applicable. These cost nothing and can earn you rich snippets.</p>
+    <h3>Speed & Core Web Vitals</h3>
+    <ul>
+      <li>PageSpeed score 90+ on mobile and desktop</li>
+      <li>LCP under 2.5 seconds</li>
+      <li>CLS score under 0.1</li>
+      <li>All images compressed and in WebP format</li>
+      <li>Google Fonts loaded locally, not from CDN</li>
+      <li>Minified CSS and JS</li>
+    </ul>
+    <h3>Google Search Console Setup</h3>
+    <p>Verify ownership, submit sitemap, check for crawl errors, and set up email alerts for coverage issues. This should be done the day of launch, not weeks later.</p>`}
+};
+
+function openArticleModal(key){
+  const d=articleData[key];if(!d)return;
+  closeModal('blogModal');
+  document.getElementById('articleModalHeader').innerHTML=`
+    <div class="modal-tag">${d.cat}</div>
+    <h2 class="modal-title" style="font-size:1.5rem;">${d.title}</h2>
+    <div style="display:flex;gap:1rem;margin-top:0.5rem;">
+      <span style="font-size:0.78rem;color:#888;">📅 ${d.date}</span>
+      <span style="font-size:0.78rem;color:#888;">⏱ ${d.readtime}</span>
+    </div>`;
+  document.getElementById('articleModalBody').innerHTML=`
+    <div class="article-hero">${d.emoji}</div>
+    <div class="article-body">${d.body}</div>
+    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(0,0,0,0.06);text-align:center;">
+      <p style="font-size:0.85rem;color:#888;margin-bottom:1rem;">Want results like these for your website?</p>
+      <button class="btn-primary" onclick="closeModal('articleModal');openModal('quoteModal')">Start Your Project →</button>
+    </div>`;
+  openModal('articleModal');
+}
+
+// CAREERS
+function applyJob(title){
+  showToast('Opening email application...');
+  setTimeout(()=>{
+    window.location.href=`mailto:emanlatif6162@gmail.com?subject=Job Application: ${title}&body=Hi Luminary Team,%0A%0AI am interested in the ${title} position.%0A%0AAbout me:%0A`;
+  },600);
+}
+
+// CONTACT
+function sendContactMsg(){
+  const msg=document.getElementById('contactMsg').value.trim();
+  if(!msg){showToast('⚠️ Please type a message first.');return;}
+  const encoded=encodeURIComponent(msg);
+  window.open(`https://wa.me/923001234567?text=${encoded}`,'_blank');
+}
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Done. Size: $(wc -c < /mnt/user-data/outputs/luminary-final.html) bytes"
